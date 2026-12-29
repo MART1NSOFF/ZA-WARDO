@@ -1,0 +1,5 @@
+{
+  "time_stop": { "sounds": ["theworld:time_stop"] },
+  "time_resume": { "sounds": ["theworld:time_resume"] },
+  "tick": { "sounds": ["theworld:tick"] }
+}

@@ -1,0 +1,5 @@
+{
+  "time_stop": { "category": "player", "sounds": ["theworld:time_stop"] },
+  "time_resume": { "category": "player", "sounds": ["theworld:time_resume"] },
+  "tick": { "category": "player", "sounds": ["theworld:tick"] }
+}
