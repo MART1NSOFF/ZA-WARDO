@@ -1,0 +1,45 @@
+name: build
+on: [push, workflow_dispatch]
+
+jobs:
+  mod-26:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: cp -r 'TheWorld-mods(1)'/mod-* .
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
+      - run: gradle build
+        working-directory: mod-26.4
+      - uses: actions/upload-artifact@v7
+        with:
+          name: theworld-26.4
+          path: mod-26.4/build/libs/*.jar
+
+  mod-1-12:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: cp -r 'TheWorld-mods(1)'/mod-* .
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: |
+            8
+            25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.7.0'
+      - run: gradle build
+        working-directory: mod-1.12.2
+      - uses: actions/upload-artifact@v7
+        with:
+          name: theworld-1.12.2
+          path: |
+            mod-1.12.2/build/libs/*.jar
+            !mod-1.12.2/build/libs/*-dev.jar
